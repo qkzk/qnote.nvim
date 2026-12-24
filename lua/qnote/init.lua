@@ -200,9 +200,9 @@ function M.show_messages()
 	for _, item in ipairs(messages) do
 		local time = os.date("%Y/%m/%d %H:%M:%S", item.createdat)
 		if item.content ~= vim.NIL then
-			table.insert(lines, time .. "[text] " .. item.content)
+			table.insert(lines, time .. " [text] " .. item.content)
 		elseif item.filename ~= vim.NIL then
-			table.insert(lines, time .. "[file] " .. item.filename)
+			table.insert(lines, time .. " [file] " .. item.filename)
 		end
 	end
 
@@ -265,6 +265,7 @@ function M.setup_autosave()
 		callback = function(args)
 			local bufnr = args.buf
 			local filename = vim.api.nvim_buf_get_name(bufnr)
+			print("setting autosave for qnote...")
 
 			-- Read todo.id from buffer content
 			local todo_id = filename:match("qnote_(%d+)%.md")
