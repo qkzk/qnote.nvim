@@ -169,7 +169,6 @@ end
 function M.show_messages()
 	local messages_json = M.fetch_messages()
 	local success, messages = pcall(vim.json.decode, messages_json)
-	print(messages)
 	if not success then
 		print("Error : couldn't parse the messages")
 		return
@@ -194,15 +193,16 @@ function M.show_messages()
 
 	local lines = {
 		"# Messages",
+		"_to send a new message, type a new line after a blank one_",
 		"",
 	}
 
 	for _, item in ipairs(messages) do
 		local time = os.date("%Y/%m/%d %H:%M:%S", item.createdat)
 		if item.content ~= vim.NIL then
-			table.insert(lines, time .. " [text] " .. item.content)
+			table.insert(lines, "- " .. time .. " [text] " .. item.content)
 		elseif item.filename ~= vim.NIL then
-			table.insert(lines, time .. " [file] " .. item.filename)
+			table.insert(lines, "- " .. time .. " [file] " .. item.filename)
 		end
 	end
 
@@ -265,12 +265,22 @@ function M.setup_autosave()
 		callback = function(args)
 			local bufnr = args.buf
 			local filename = vim.api.nvim_buf_get_name(bufnr)
-			print("setting autosave for qnote...")
+			print("Qnote buffer altered, executing...")
+
+			if filename == "qnote_messages.md" then
+				print("Qnote messages saved... checking")
+				local lines = vim.api.nvim_buf_get_lines(bufnr, 3, -1, false)
+				local last_line = lines[#lines]
+				if last_line ~= "" then
+					print("Found new item to send: " .. last_line)
+				end
+				return
+			end
 
 			-- Read todo.id from buffer content
 			local todo_id = filename:match("qnote_(%d+)%.md")
 			if not todo_id then
-				print("Error : couldn't read id from buffer")
+				print("Error : couldn't read todo id from buffer")
 				return
 			end
 
