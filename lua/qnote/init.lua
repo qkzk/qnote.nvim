@@ -169,6 +169,7 @@ end
 function M.show_messages()
 	local messages_json = M.fetch_messages()
 	local success, messages = pcall(vim.json.decode, messages_json)
+	print(messages)
 	if not success then
 		print("Error : couldn't parse the messages")
 		return
@@ -198,9 +199,9 @@ function M.show_messages()
 
 	for _, item in ipairs(messages) do
 		if item.content then
-			table.insert(lines, "- [ ] " .. item.content)
+			table.insert(lines, "- [ ] " .. item["content"])
 		elseif item.filename then
-			table.insert(lines, "- [ ] " .. item.filename)
+			table.insert(lines, "- [ ] " .. item["filename"])
 		end
 	end
 
