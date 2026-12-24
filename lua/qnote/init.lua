@@ -193,7 +193,7 @@ function M.show_messages()
 
 	local lines = {
 		"# Messages",
-		"_to send a new message, type a new line after a blank one_",
+		"_to send a new message, leave a blank line at the end and type it_",
 		"",
 		"",
 	}
