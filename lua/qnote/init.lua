@@ -168,19 +168,47 @@ end
 ---Display messages in a buffer
 function M.show_messages()
 	local messages_json = M.fetch_messages()
-	print(messages_json)
+	local success, messages = pcall(vim.json.decode, todos_json)
+	if not success then
+		print("Error : couldn't parse the messages")
+		return
+	end
+
+	local bufname = "/tmp/qnote_messages.md"
+	-- check if a buffer already exists for messages
+	local bufnr = vim.fn.bufnr(bufname)
+
+	if bufnr == -1 then
+		bufnr = vim.api.nvim_create_buf(true, false)
+		vim.api.nvim_buf_set_name(bufnr, bufname)
+
+		-- Ensure buffer is writable
+		vim.bo[bufnr].buflisted = true
+		vim.bo[bufnr].buftype = "" -- Allows saving
+		vim.bo[bufnr].bufhidden = "hide" -- Keep the buffer don't delete
+		vim.bo[bufnr].swapfile = false
+	end
+
+	vim.api.nvim_set_current_buf(bufnr)
+
+	local lines = {
+		"# Messages",
+		"",
+	}
+
+	for _, item in ipairs(messages) do
+		if item.content then 
+			table.insert(lines, "- [ ] " .. item.content)
+		elseif item.filename then
+			table.insert(lines, "- [ ] " .. item.filename)
+	end
+
+	vim.api.nvim_buf_set_lines(bufnr, 0, -1, false, lines)
 end
 
 ---writes todo content into lines.
 ---@param todo table  _checkboxes_ kind
 local function fill_checkboxes_line(todo, lines)
-	table.insert(lines, "**TODO:**")
-	for _, item in ipairs(todo.content.Checkboxes.todo) do
-		local checkbox_lines = vim.split(item, "\n", { plain = true })
-		for _, line in ipairs(checkbox_lines) do
-			table.insert(lines, "- [ ] " .. line)
-		end
-	end
 	table.insert(lines, "")
 	table.insert(lines, "**DONE:**")
 	for _, item in ipairs(todo.content.Checkboxes.done) do
