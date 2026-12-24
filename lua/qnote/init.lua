@@ -278,7 +278,6 @@ function M.setup_autosave()
 				if last_line ~= "" then
 					print("Found new item to send: " .. last_line)
 					M.send_new_text(last_line)
-					M.show_messages()
 				end
 				return
 			end
@@ -365,6 +364,7 @@ function M.send_new_text(content)
 
 	if vim.v.shell_error == 0 then
 		print("New message sent successfuly")
+		M.show_messages()
 	else
 		print("Error sending message")
 	end
