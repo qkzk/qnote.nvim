@@ -452,7 +452,7 @@ end
 ---@param line string
 ---@return unknown[]
 local function complete(_, line)
-	local commands = { "show", "new text", "new todo", "archive", "delete" }
+	local commands = { "show", "new text", "new todo", "archive", "delete", "messages" }
 	local words = vim.split(line, "%s+")
 	return vim.tbl_filter(function(cmd)
 		return vim.startswith(cmd, words[#words])
