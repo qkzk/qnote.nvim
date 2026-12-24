@@ -195,6 +195,7 @@ function M.show_messages()
 		"# Messages",
 		"_to send a new message, type a new line after a blank one_",
 		"",
+		"",
 	}
 
 	for _, item in ipairs(messages) do
@@ -207,6 +208,9 @@ function M.show_messages()
 	end
 
 	vim.api.nvim_buf_set_lines(bufnr, 0, -1, false, lines)
+	vim.api.nvim_buf_call(bufnr, function()
+		vim.cmd("noa write!")
+	end)
 end
 
 ---writes todo content into lines.
