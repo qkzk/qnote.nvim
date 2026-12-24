@@ -201,9 +201,9 @@ function M.show_messages()
 	for _, item in ipairs(messages) do
 		local time = os.date("%Y/%m/%d %H:%M:%S", item.created_at)
 		if item.content ~= vim.NIL then
-			table.insert(lines, 3, "- " .. time .. " [text] " .. item.content)
+			table.insert(lines, 4, "- " .. time .. " [text] " .. item.content)
 		elseif item.filename ~= vim.NIL then
-			table.insert(lines, 3, "- " .. time .. " [file] " .. item.filename)
+			table.insert(lines, 4, "- " .. time .. " [file] " .. item.filename)
 		end
 	end
 
@@ -278,6 +278,7 @@ function M.setup_autosave()
 				if last_line ~= "" then
 					print("Found new item to send: " .. last_line)
 					M.send_new_text(last_line)
+					M.show_messages()
 				end
 				return
 			end
