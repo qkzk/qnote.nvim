@@ -265,7 +265,7 @@ function M.setup_autosave()
 		callback = function(args)
 			local bufnr = args.buf
 			local filename = vim.api.nvim_buf_get_name(bufnr)
-			print("Qnote buffer altered, executing...")
+			print("Qnote buffer " .. filename .. " altered, executing...")
 
 			if filename == "qnote_messages.md" then
 				print("Qnote messages saved... checking")
