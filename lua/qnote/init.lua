@@ -193,6 +193,7 @@ function M.show_messages()
 
 	local lines = {
 		"# Messages",
+		"",
 		"_to send a new message, leave a blank line at the end and type it_",
 		"",
 		"",
@@ -201,9 +202,9 @@ function M.show_messages()
 	for _, item in ipairs(messages) do
 		local time = os.date("%Y/%m/%d %H:%M:%S", item.created_at)
 		if item.content ~= vim.NIL then
-			table.insert(lines, 4, "- " .. time .. " [text] " .. item.content)
+			table.insert(lines, 5, "- " .. time .. " [text] " .. item.content)
 		elseif item.filename ~= vim.NIL then
-			table.insert(lines, 4, "- " .. time .. " [file] " .. item.filename)
+			table.insert(lines, 5, "- " .. time .. " [file] " .. item.filename)
 		end
 	end
 
