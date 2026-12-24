@@ -200,9 +200,9 @@ function M.show_messages()
 	for _, item in ipairs(messages) do
 		local time = os.date("%Y/%m/%d %H:%M:%S", item.created_at)
 		if item.content ~= vim.NIL then
-			table.insert(lines, #lines, "- " .. time .. " [text] " .. item.content)
+			table.insert(lines, 3, "- " .. time .. " [text] " .. item.content)
 		elseif item.filename ~= vim.NIL then
-			table.insert(lines, #lines, "- " .. time .. " [file] " .. item.filename)
+			table.insert(lines, 3, "- " .. time .. " [file] " .. item.filename)
 		end
 	end
 
