@@ -343,8 +343,17 @@ end
 
 function M.send_new_text(content)
 	local url = "https://qkzk.ddns.net:4000/api/messages/post_text"
-	local cmd = string.format("curl -i -b %s -F 'content=%s' '%s'", M.config.cookie_file, content, url)
+	local payload = {
+		content = content,
+	}
 
+	local json_data = vim.fn.json_encode(payload)
+	local cmd = string.format(
+		"curl -s -X POST -b %s -H 'Content-Type: application/json' -d '%s' '%s'",
+		M.config.cookie_file,
+		json_data,
+		url
+	)
 	print(cmd)
 	local response = vim.fn.systemlist(cmd)
 	print(response)
