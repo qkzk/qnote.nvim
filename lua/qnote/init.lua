@@ -200,10 +200,10 @@ function M.show_messages()
 	for _, item in ipairs(messages) do
 		if item.content ~= vim.NIL then
 			print("item.content is not nil", item.content)
-			-- table.insert(lines, "- [ ] " .. item.content)
+			table.insert(lines, "- [ ] " .. item.content)
 		elseif item.filename ~= vim.NIL then
-			print("item filename is not nil", item.content)
-			-- table.insert(lines, "- [ ] " .. item.filename)
+			print("item filename is not nil", item.filename)
+			table.insert(lines, "- [ ] " .. item.filename)
 		end
 	end
 
