@@ -273,6 +273,7 @@ function M.setup_autosave()
 				local last_line = lines[#lines]
 				if last_line ~= "" then
 					print("Found new item to send: " .. last_line)
+					M.send_new_text(last_line)
 				end
 				return
 			end
@@ -338,6 +339,21 @@ function M.parse_todo_content(lines)
 	end
 	-- and returns it
 	return "Checkboxes", { title = title, todo = todos, done = dones }
+end
+
+function M.send_new_text(content)
+	local url = " https://qkzk.ddns.net:4000/api/messages/post"
+	local cmd = string.format("curl -i -b %s -F '%s' '%s'", M.config.cookie_file, content, url)
+
+	print(cmd)
+	local response = vim.fn.systemlist(cmd)
+	print(response)
+
+	if vim.v.shell_error == 0 then
+		print("New message sent successfuly")
+	else
+		print("Error sending message")
+	end
 end
 
 ---Update the todo content
