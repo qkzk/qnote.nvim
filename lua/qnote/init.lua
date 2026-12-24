@@ -199,9 +199,11 @@ function M.show_messages()
 
 	for _, item in ipairs(messages) do
 		if item.content then
-			table.insert(lines, "- [ ] " .. item["content"])
+			print(item.content)
+			-- table.insert(lines, "- [ ] " .. item.content)
 		elseif item.filename then
-			table.insert(lines, "- [ ] " .. item["filename"])
+			print(item.content)
+			-- table.insert(lines, "- [ ] " .. item.filename)
 		end
 	end
 
