@@ -197,7 +197,8 @@ function M.show_messages()
 		"",
 	}
 
-	for _, item in ipairs(messages) do
+	for i in #messages, 1, -1 do
+		local item = messages[i]
 		local time = os.date("%Y/%m/%d %H:%M:%S", item.created_at)
 		if item.content ~= vim.NIL then
 			table.insert(lines, "- " .. time .. " [text] " .. item.content)
