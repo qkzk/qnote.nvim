@@ -114,6 +114,36 @@ function M.fetch_todos()
 	return response
 end
 
+---fetch messages from server with a GET request. Returns a table of todos
+---@return table - a table of messages
+function M.fetch_messages()
+	login()
+	local url = string.format("%s/api/messages/get_messages", M.config.server_url)
+	local cmd = string.format("curl -s -b %s %s", M.config.cookie_file, url)
+	-- print(cmd)
+	local response = vim.fn.systemlist(cmd)
+
+	-- parse the table into json
+	response = table.concat(response, "\n")
+
+	-- print(response)
+
+	-- If the requests fails, try again.
+	if vim.v.shell_error ~= 0 or response:match("Unauthorized") then
+		print("Session has expired. Reconnect.")
+		if login() then
+			response = vim.fn.systemlist(cmd)
+			response = table.concat(response, "\n")
+			-- print(response)
+			return response
+		else
+			return response
+		end
+	end
+
+	return response
+end
+
 local telescope_qnote = require("qnote.telescope")
 
 ---Display todos in telescope finder
@@ -133,6 +163,12 @@ function M.show_todos()
 	end
 
 	telescope_qnote.pick_todo(todos)
+end
+
+---Display messages in a buffer
+function M.show_messages()
+	local messages_json = M.fetch_messages()
+	print(messages_json)
 end
 
 ---writes todo content into lines.
@@ -404,6 +440,8 @@ local function run_command(opts)
 	elseif action == "delete" then
 		local id = tonumber(args[2])
 		M.send_qnote_request("DELETE", "delete_todo", id)
+	elseif action == "messages" then
+		M.show_messages()
 	else
 		print(M.usage)
 	end
