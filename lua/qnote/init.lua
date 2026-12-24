@@ -168,7 +168,7 @@ end
 ---Display messages in a buffer
 function M.show_messages()
 	local messages_json = M.fetch_messages()
-	local success, messages = pcall(vim.json.decode, todos_json)
+	local success, messages = pcall(vim.json.decode, messages_json)
 	if not success then
 		print("Error : couldn't parse the messages")
 		return
@@ -197,10 +197,11 @@ function M.show_messages()
 	}
 
 	for _, item in ipairs(messages) do
-		if item.content then 
+		if item.content then
 			table.insert(lines, "- [ ] " .. item.content)
 		elseif item.filename then
 			table.insert(lines, "- [ ] " .. item.filename)
+		end
 	end
 
 	vim.api.nvim_buf_set_lines(bufnr, 0, -1, false, lines)
