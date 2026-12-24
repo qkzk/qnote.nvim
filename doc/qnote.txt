@@ -22,6 +22,7 @@ Commands:
 - `:Qnote new todo` → Create a new checklist-based todo.
 - `:Qnote archive {id}` → Toggle archived state of a todo by its ID.
 - `:Qnote delete {id}` → Delete a todo by its ID.
+- `:Qnote messages` → Display your messages in a buffer. Leave a blank line and type a new message.
 
 
 Configuration
