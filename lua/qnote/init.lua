@@ -342,7 +342,7 @@ function M.parse_todo_content(lines)
 end
 
 function M.send_new_text(content)
-	local url = " https://qkzk.ddns.net:4000/api/messages/post"
+	local url = "https://qkzk.ddns.net:4000/api/messages/post"
 	local cmd = string.format("curl -i -b %s -F 'content=%s' '%s'", M.config.cookie_file, content, url)
 
 	print(cmd)
